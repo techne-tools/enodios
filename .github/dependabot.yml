@@ -39,3 +39,13 @@ updates:
     groups:
       npm-dev:
         dependency-type: "development"
+    ignore:
+      # obsidian-dev-utils 107 is retired upstream — superseded by
+      # @mnaoumov/obsidian-lib (runtime) and @mnaoumov/obsidian-dev-toolkit
+      # (tooling). Migrating is a port with an import map, not a version bump.
+      - dependency-name: "obsidian-dev-utils"
+        update-types: ["version-update:semver-major"]
+      # agent-client-protocol 2.x replaced ClientSideConnection with
+      # ClientApp/ClientConnection, so the ACP bridge needs a rewrite first.
+      - dependency-name: "@agentclientprotocol/sdk"
+        update-types: ["version-update:semver-major"]
